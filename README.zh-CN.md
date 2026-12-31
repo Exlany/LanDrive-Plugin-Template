@@ -57,7 +57,7 @@ pnpm check
 ## 改造与上架到社区目录
 
 1. **修改仓库索引**：编辑根目录 [`landrive.repository.json`](landrive.repository.json) 中的 `repository_id`、名称、描述和分组；删掉不需要的示例并移除对应条目，将你的插件放在 `plugins/<名称>/`（也可按类别分层，如 `plugins/media/artwork/`）。
-2. **替换占位命名空间**：将示例中的 `org.example.*`（`plugin_id`、`publisher_id` 与能力 ID）全部替换为你的反向域名标识，并确保每个插件都备齐 `landrive.plugin.json`、`README.md`、`BUILD.md`、`LICENSE`、静态 SVG 图标、JSON Schema 与 `Cargo.lock`。
+2. **替换占位命名空间与许可协议**：将示例中的 `org.example.*`（`plugin_id`、`publisher_id` 与能力 ID）全部替换为你的反向域名标识，按需把根目录及插件目录中的 `LICENSE` 版权人或开源/商业协议替换为你自己的选择（本模板采用 MIT 许可，方便直接二次改造），并确保每个插件都备齐 `landrive.plugin.json`、`README.md`、`BUILD.md`、`LICENSE`、静态 SVG 图标、JSON Schema 与 `Cargo.lock`。
 3. **本地校验并更新版本号**：提交前确认 `pnpm check` 通过（具备 SDK 环境时一并运行 `cargo test --locked` 与 `landrive-devkit repository check .`）。每次修改已发布插件都必须提升 `landrive.plugin.json` 的 `version`。
 4. **添加 topic 并打标签自动收录**：将你的插件仓库设为公开（Public），添加 GitHub topic **`landrive-plugin`**，然后推送形如 **`v1.0.0`**（`vX.Y.Z`）的版本标签，已公开的 [`Exlany/LanDrive-Community-Plugins`](https://github.com/Exlany/LanDrive-Community-Plugins) 会自动校验并收录。
 
