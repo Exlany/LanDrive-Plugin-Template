@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "record": {
+    "namespace": "02020202020202020202020202020202",
+    "definition": "reference.record",
+    "schema_major": 1,
+    "schema_revision": 1
+  },
+  "cache": {
+    "definition": "reference.cache",
+    "schema_major": 1,
+    "schema_revision": 1
+  },
+  "commands": [
+    {
+      "operation_id": "01010101010101010101010101010101",
+      "operations": [
+        {
+          "kind": "create_absent",
+          "key": "note",
+          "value": "eyJ0ZXh0Ijoic3ludGhldGljIn0="
+        }
+      ]
+    },
+    {
+      "operation_id": "03030303030303030303030303030303",
+      "operations": [
+        {
+          "kind": "create_absent",
+          "key": "note",
+          "value": "eyJ0ZXh0Ijoic3ludGhldGljIn0="
+        }
+      ]
+    },
+    {
+      "operation_id": "04040404040404040404040404040404",
+      "operations": [
+        {
+          "kind": "check_absent",
+          "key": "missing"
+        }
+      ]
+    }
+  ],
+  "lose_first_execute_reply": true,
+  "lose_first_cache_reply": false,
+  "record_declaration": {
+    "format_version": 1,
+    "definition": "reference.record",
+    "schema_major": 1,
+    "schema_revision": 1,
+    "purpose": "record",
+    "fields": [
+      {
+        "name": "text",
+        "field_type": {
+          "kind": "string",
+          "max_bytes": 4096
+        },
+        "required": true,
+        "nullable": false
+      }
+    ],
+    "indexes": []
+  }
+}

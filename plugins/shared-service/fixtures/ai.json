@@ -1,0 +1,1 @@
+{"version":1,"capability":"org.example.shared-task@1","default_connection":"personal","connections":{"personal":{"execution":"local","default_model":"compact","models":["compact","quality"]},"custom":{"execution":"remote","default_model":"approved","models":["approved"]}},"response":{"kind":"candidate","output":{"value":"candidate"}},"pending_polls":0}

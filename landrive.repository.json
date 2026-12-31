@@ -1,0 +1,20 @@
+{
+  "repository_version": 1,
+  "repository_id": "org.example.landrive-plugins",
+  "name": { "en": "LanDrive Plugin Template", "zh-Hans": "LanDrive 插件开发模板" },
+  "description": { "en": "Six source examples for building a multi-plugin LanDrive repository.", "zh-Hans": "六个源码示例，帮助你创建包含多个插件的 LanDrive 仓库。" },
+  "groups": [
+    { "id": "text", "name": { "en": "Text", "zh-Hans": "文本" }, "description": { "en": "Text processing examples.", "zh-Hans": "文本处理示例。" } },
+    { "id": "files", "name": { "en": "Files", "zh-Hans": "文件" }, "description": { "en": "Scoped input and derived output examples.", "zh-Hans": "受限输入和派生输出示例。" } },
+    { "id": "services", "name": { "en": "Services", "zh-Hans": "共享服务" }, "description": { "en": "Offline shared service examples.", "zh-Hans": "共享服务的离线示例。" } },
+    { "id": "storage", "name": { "en": "Storage", "zh-Hans": "存储" }, "description": { "en": "Plugin cache and record examples.", "zh-Hans": "插件缓存和记录示例。" } }
+  ],
+  "plugins": [
+    { "plugin_id": "org.example.title-normalizer", "path": "plugins/title-normalizer", "groups": ["text"] },
+    { "plugin_id": "org.example.text-tools", "path": "plugins/text-tools", "groups": ["text"] },
+    { "plugin_id": "org.example.stream-copy", "path": "plugins/stream-copy", "groups": ["files"] },
+    { "plugin_id": "org.example.stream-inspect", "path": "plugins/stream-inspect", "groups": ["files"] },
+    { "plugin_id": "org.example.shared-service", "path": "plugins/shared-service", "groups": ["services"] },
+    { "plugin_id": "org.example.persistence-reference", "path": "plugins/persistence-reference", "groups": ["storage"] }
+  ]
+}

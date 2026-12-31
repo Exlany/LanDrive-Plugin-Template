@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "lost_reply_keeps_original_commit",
+      "capability": "org.example.persistence-reference.run@1",
+      "request": {
+        "command": {
+          "operation_id": "01010101010101010101010101010101",
+          "operations": [
+            {
+              "kind": "create_absent",
+              "key": "note",
+              "value": "eyJ0ZXh0Ijoic3ludGhldGljIn0="
+            }
+          ]
+        },
+        "cache_input": "c3ludGhldGlj",
+        "observe_only": false
+      },
+      "config": {},
+      "persistence": {
+        "operation_id": "01010101010101010101010101010101",
+        "expected_status": "committed",
+        "expected_execute_calls": 1
+      },
+      "expected": {
+        "kind": "observation",
+        "output": {
+          "operation_id": "01010101010101010101010101010101",
+          "state": "outcome_unknown",
+          "cache_state": "stored",
+          "rejection": ""
+        }
+      }
+    },
+    {
+      "name": "status_after_guest_exit_never_executes",
+      "capability": "org.example.persistence-reference.run@1",
+      "request": {
+        "command": {
+          "operation_id": "01010101010101010101010101010101",
+          "operations": [
+            {
+              "kind": "create_absent",
+              "key": "note",
+              "value": "eyJ0ZXh0Ijoic3ludGhldGljIn0="
+            }
+          ]
+        },
+        "cache_input": "",
+        "observe_only": true
+      },
+      "config": {},
+      "persistence": {
+        "operation_id": "01010101010101010101010101010101",
+        "expected_status": "committed",
+        "expected_execute_calls": 1
+      },
+      "expected": {
+        "kind": "observation",
+        "output": {
+          "operation_id": "01010101010101010101010101010101",
+          "state": "committed",
+          "cache_state": "not_checked",
+          "rejection": ""
+        }
+      }
+    },
+    {
+      "name": "explicit_duplicate_preserves_receipt",
+      "capability": "org.example.persistence-reference.run@1",
+      "request": {
+        "command": {
+          "operation_id": "01010101010101010101010101010101",
+          "operations": [
+            {
+              "kind": "create_absent",
+              "key": "note",
+              "value": "eyJ0ZXh0Ijoic3ludGhldGljIn0="
+            }
+          ]
+        },
+        "cache_input": "c3ludGhldGlj",
+        "observe_only": false
+      },
+      "config": {},
+      "persistence": {
+        "operation_id": "01010101010101010101010101010101",
+        "expected_status": "committed",
+        "expected_execute_calls": 2
+      },
+      "expected": {
+        "kind": "observation",
+        "output": {
+          "operation_id": "01010101010101010101010101010101",
+          "state": "committed",
+          "cache_state": "hit",
+          "rejection": ""
+        }
+      }
+    },
+    {
+      "name": "simultaneous_precondition_conflict",
+      "capability": "org.example.persistence-reference.run@1",
+      "request": {
+        "command": {
+          "operation_id": "03030303030303030303030303030303",
+          "operations": [
+            {
+              "kind": "create_absent",
+              "key": "note",
+              "value": "eyJ0ZXh0Ijoic3ludGhldGljIn0="
+            }
+          ]
+        },
+        "cache_input": "c3ludGhldGlj",
+        "observe_only": false
+      },
+      "config": {},
+      "persistence": {
+        "operation_id": "03030303030303030303030303030303",
+        "expected_status": "conflict",
+        "expected_execute_calls": 3
+      },
+      "expected": {
+        "kind": "observation",
+        "output": {
+          "operation_id": "03030303030303030303030303030303",
+          "state": "conflict",
+          "cache_state": "hit",
+          "rejection": ""
+        }
+      }
+    },
+    {
+      "name": "not_observed_does_not_execute",
+      "capability": "org.example.persistence-reference.run@1",
+      "request": {
+        "command": {
+          "operation_id": "04040404040404040404040404040404",
+          "operations": [
+            {
+              "kind": "check_absent",
+              "key": "missing"
+            }
+          ]
+        },
+        "cache_input": "",
+        "observe_only": true
+      },
+      "config": {},
+      "persistence": {
+        "operation_id": "04040404040404040404040404040404",
+        "expected_status": "not_observed",
+        "expected_execute_calls": 3
+      },
+      "expected": {
+        "kind": "observation",
+        "output": {
+          "operation_id": "04040404040404040404040404040404",
+          "state": "not_observed",
+          "cache_state": "not_checked",
+          "rejection": ""
+        }
+      }
+    },
+    {
+      "name": "guest_cannot_replace_saved_command",
+      "capability": "org.example.persistence-reference.run@1",
+      "request": {
+        "command": {
+          "operation_id": "03030303030303030303030303030303",
+          "operations": [
+            {
+              "kind": "create_absent",
+              "key": "note",
+              "value": "eyJ0ZXh0Ijoic3ludGhldGljIn0="
+            }
+          ]
+        },
+        "cache_input": "c3ludGhldGlj",
+        "observe_only": false
+      },
+      "config": {},
+      "persistence": {
+        "operation_id": "01010101010101010101010101010101",
+        "expected_status": "committed",
+        "expected_execute_calls": 4
+      },
+      "expected": {
+        "kind": "observation",
+        "output": {
+          "operation_id": "03030303030303030303030303030303",
+          "state": "attempt_rejected",
+          "cache_state": "hit",
+          "rejection": "operation_intent_mismatch"
+        }
+      }
+    },
+    {
+      "name": "query_observes_original_rows_without_executing_or_cache_writes",
+      "capability": "org.example.persistence-reference.query@1",
+      "request": {
+        "query_json": "{\"filter\":{\"kind\":\"all\",\"terms\":[]},\"projection\":[\"text\"],\"order\":[],\"index\":null,\"limit\":1,\"cursor\":null}"
+      },
+      "config": {},
+      "persistence": {
+        "operation_id": "01010101010101010101010101010101",
+        "expected_status": "committed",
+        "expected_execute_calls": 4
+      },
+      "expected": {
+        "kind": "observation",
+        "output": {
+          "rows": [
+            {
+              "key": "note",
+              "revision": 1,
+              "value": "eyJ0ZXh0Ijoic3ludGhldGljIn0="
+            }
+          ],
+          "cursor_json": "",
+          "examined": 1
+        }
+      }
+    }
+  ]
+}

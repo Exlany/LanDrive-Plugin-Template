@@ -1,0 +1,72 @@
+{
+  "manifest_version": 1,
+  "plugin_id": "org.example.stream-inspect",
+  "publisher_id": "org.example",
+  "version": "0.1.0",
+  "metadata": {
+    "name": {
+      "en": "Managed stream inspection",
+      "zh-Hans": "受管流只读观察示例"
+    },
+    "description": {
+      "en": "A source-only SDK example for Managed stream inspection.",
+      "zh-Hans": "受管流只读观察示例的源码 SDK 示例。"
+    },
+    "authors": [
+      "LanDrive SDK example authors"
+    ],
+    "license": "MIT",
+    "icon": {
+      "kind": "svg",
+      "path": "assets/icon.svg"
+    }
+  },
+  "host_api_major": 1,
+  "runtime": {
+    "kind": "wasm-component",
+    "world": "landrive:plugin/managed-observation@1.0.0",
+    "entry": "component.wasm"
+  },
+  "provides": [
+    {
+      "id": "org.example.stream-inspect.observe@1",
+      "feature_id": "inspect",
+      "input_schema": "schemas/input.json",
+      "output_schema": "schemas/output.json",
+      "effect": "observe",
+      "error_codes": [
+        "invalid_chunk"
+      ]
+    }
+  ],
+  "requires": [],
+  "optional": [],
+  "scopes": [
+    "space"
+  ],
+  "permissions": [],
+  "resources": {
+    "memory_bytes": 16777216,
+    "fuel": 1000000,
+    "deadline_ms": 10000,
+    "max_input_bytes": 4096,
+    "max_output_bytes": 4096,
+    "max_host_calls": 128,
+    "temporary_bytes": 0
+  },
+  "config_schema": "schemas/config.json",
+  "features": [
+    {
+      "id": "inspect",
+      "display": {
+        "en": "Inspect assigned input",
+        "zh-Hans": "观察指定输入"
+      },
+      "commercial": {
+        "kind": "free"
+      }
+    }
+  ],
+  "contributions": [],
+  "data_definitions": []
+}

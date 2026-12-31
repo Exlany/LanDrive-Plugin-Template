@@ -1,0 +1,19 @@
+{
+  "name": "landrive-plugin-template-tools",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0",
+    "pnpm": ">=12"
+  },
+  "scripts": {
+    "check": "node scripts/check-repository.mjs",
+    "test": "node --test scripts/check-repository.test.mjs scripts/managed-native.test.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "jsdom": "30.1.1",
+    "smol-toml": "1.9.1"
+  }
+}

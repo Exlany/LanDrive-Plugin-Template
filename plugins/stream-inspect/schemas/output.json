@@ -1,0 +1,1 @@
+{"type":"object","properties":{"byte_length":{"type":"integer","minimum":0,"maximum":1048576},"blake3_256":{"type":"string","minLength":64,"maxLength":64}},"required":["byte_length","blake3_256"],"additionalProperties":false}

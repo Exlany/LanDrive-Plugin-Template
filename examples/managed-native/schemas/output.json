@@ -1,0 +1,1 @@
+{"type":"object","properties":{"bytes":{"type":"integer","minimum":0,"maximum":4096}},"required":["bytes"],"additionalProperties":false}

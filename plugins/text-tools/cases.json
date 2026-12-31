@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "cases": [
+    {"name":"collapse","capability":"org.example.text-tools.normalize@1","request":{"title":" first   chapter "},"config":{"collapse_whitespace":true},"expected":{"kind":"candidate","output":{"title":"first chapter"}}},
+    {"name":"uppercase","capability":"org.example.text-tools.uppercase@1","request":{"title":" first   chapter "},"config":{"collapse_whitespace":true},"expected":{"kind":"candidate","output":{"title":"FIRST CHAPTER"}}},
+    {"name":"empty","capability":"org.example.text-tools.normalize@1","request":{"title":" "},"config":{},"expected":{"kind":"domain","code":"empty"}}
+  ]
+}

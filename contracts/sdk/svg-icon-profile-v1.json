@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "namespace": "http://www.w3.org/2000/svg",
+  "limits": {
+    "bytes": 32768,
+    "nodes": 512,
+    "depth": 18,
+    "attributes": 32,
+    "attribute_bytes": 2048,
+    "identifier_bytes": 64,
+    "number_absolute": 1000000,
+    "intrinsic": 4096,
+    "points_values": 256,
+    "dash_values": 32,
+    "paint_name_bytes": 32
+  },
+  "elements": [
+    "svg",
+    "g",
+    "path",
+    "rect",
+    "circle",
+    "ellipse",
+    "line",
+    "polyline",
+    "polygon",
+    "title",
+    "desc",
+    "defs",
+    "linearGradient",
+    "radialGradient",
+    "stop"
+  ],
+  "attributes": {
+    "identifier": [
+      "id"
+    ],
+    "view_box": [
+      "viewBox"
+    ],
+    "paint": [
+      "fill",
+      "stroke",
+      "color",
+      "stop-color"
+    ],
+    "number": [
+      "width",
+      "height",
+      "x",
+      "y",
+      "cx",
+      "cy",
+      "r",
+      "rx",
+      "ry",
+      "x1",
+      "y1",
+      "x2",
+      "y2",
+      "fx",
+      "fy",
+      "offset",
+      "stroke-width",
+      "stroke-miterlimit",
+      "stroke-dashoffset"
+    ],
+    "opacity": [
+      "opacity",
+      "fill-opacity",
+      "stroke-opacity",
+      "stop-opacity"
+    ],
+    "points": [
+      "points"
+    ],
+    "dash_array": [
+      "stroke-dasharray"
+    ],
+    "path": [
+      "d"
+    ],
+    "enums": {
+      "fill-rule": [
+        "nonzero",
+        "evenodd"
+      ],
+      "clip-rule": [
+        "nonzero",
+        "evenodd"
+      ],
+      "stroke-linecap": [
+        "butt",
+        "round",
+        "square"
+      ],
+      "stroke-linejoin": [
+        "miter",
+        "round",
+        "bevel"
+      ],
+      "gradientUnits": [
+        "userSpaceOnUse",
+        "objectBoundingBox"
+      ],
+      "spreadMethod": [
+        "pad",
+        "reflect",
+        "repeat"
+      ]
+    }
+  },
+  "fixtures": [
+    {
+      "valid": true,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M2 2h20v20H2z\"/></svg>"
+    },
+    {
+      "valid": true,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"color\"><stop offset=\"0%\" stop-color=\"#123\"/></linearGradient></defs><path fill=\"url(#color)\" d=\"M1 1L2 2\"/><title>Example</title></svg>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><script/></svg>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"url(#missing)\"/></svg>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"1000000\"/>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" height=\"-1\"/>"
+    },
+    {
+      "valid": false,
+      "svg": "<!DOCTYPE svg [<!ENTITY x 'bad'>]><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"/>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 24 24\"/>"
+    },
+    {
+      "valid": false,
+      "svg": "<?danger value?><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"/>"
+    },
+    {
+      "valid": true,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"#abc\"/></svg>"
+    },
+    {
+      "valid": true,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"4096\" height=\"0.5\"/>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"0\"/>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 4097 24\"/>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect x=\"1000001\"/></svg>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path style=\"fill:red\"/></svg>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><image href=\"https://example.invalid/\"/></svg>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"url(https://example.invalid/a)\"/></svg>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><g id=\"same\"/><g id=\"same\"/></svg>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><g transform=\"translate(1)\"/></svg>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"url(#unknown)\"/></svg>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><g xmlns=\"https://example.invalid\"/></svg>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">text outside title</svg>"
+    },
+    {
+      "valid": false,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0\" onclick=\"x\"/></svg>"
+    }
+  ],
+  "path_characters": "MmLlHhVvCcSsQqTtAaZzEe.,+-"
+}

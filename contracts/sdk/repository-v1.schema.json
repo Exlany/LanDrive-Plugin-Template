@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://landrive.org/contracts/plugins/repository-v1.schema.json",
+  "title": "LanDrive plugin repository index v1",
+  "description": "Structural constraints; byte limits, unique IDs and paths, and group references require semantic validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "repository_version",
+    "repository_id",
+    "name",
+    "description",
+    "groups",
+    "plugins"
+  ],
+  "properties": {
+    "repository_version": {
+      "const": 1
+    },
+    "repository_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?)+$"
+    },
+    "name": {
+      "$ref": "#/$defs/localized_name"
+    },
+    "description": {
+      "$ref": "#/$defs/localized_description"
+    },
+    "groups": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 63,
+            "pattern": "^[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+          },
+          "name": {
+            "$ref": "#/$defs/localized_name"
+          },
+          "description": {
+            "$ref": "#/$defs/localized_description"
+          }
+        }
+      }
+    },
+    "plugins": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "plugin_id",
+          "path",
+          "groups"
+        ],
+        "properties": {
+          "plugin_id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 128,
+            "pattern": "^[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?)+$"
+          },
+          "path": {
+            "$ref": "#/$defs/plugin_asset_path"
+          },
+          "groups": {
+            "type": "array",
+            "maxItems": 32,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 63,
+              "pattern": "^[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localized_name": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 16,
+      "required": [
+        "en"
+      ],
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}(?:-(?:[A-Z]{2}|[A-Z][a-z]{3}|[0-9]{3}))*$",
+        "maxLength": 35,
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+      }
+    },
+    "localized_description": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 16,
+      "required": [
+        "en"
+      ],
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}(?:-(?:[A-Z]{2}|[A-Z][a-z]{3}|[0-9]{3}))*$",
+        "maxLength": 35,
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+      }
+    },
+    "plugin_asset_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^(?:[a-z0-9][a-z0-9._-]*/)*[a-z0-9][a-z0-9._-]*$"
+    }
+  }
+}

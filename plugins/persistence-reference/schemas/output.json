@@ -1,0 +1,9 @@
+{
+  "type":"object","additionalProperties":false,"required":["operation_id","state","cache_state","rejection"],
+  "properties":{
+    "operation_id":{"type":"string","minLength":32,"maxLength":32},
+    "state":{"type":"string","maxLength":16,"enum":["committed","conflict","attempt_rejected","outcome_unknown","not_observed"]},
+    "cache_state":{"type":"string","maxLength":11,"enum":["not_checked","hit","stored"]},
+    "rejection":{"type":"string","maxLength":25,"enum":["","permission_denied","invalid_command","definition_changed","operation_intent_mismatch","resource_exhausted","cancelled","deadline_exceeded"]}
+  }
+}

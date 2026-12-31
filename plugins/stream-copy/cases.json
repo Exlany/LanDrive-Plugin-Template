@@ -1,0 +1,4 @@
+{"version":1,"cases":[
+  {"name":"small_chunks","capability":"org.example.stream-copy.copy@1","request":{"chunk_bytes":3},"config":{},"input":"abc\n","expected":{"kind":"candidate","output":{"byte_length":4,"sha256":"edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"},"body":"abc\n"}},
+  {"name":"invalid_chunk","capability":"org.example.stream-copy.copy@1","request":{"chunk_bytes":0},"config":{},"input":"abc\n","expected":{"kind":"domain","code":"invalid_chunk"}}
+]}

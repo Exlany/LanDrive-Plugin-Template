@@ -1,0 +1,73 @@
+{
+  "manifest_version": 1,
+  "plugin_id": "org.example.title-normalizer",
+  "publisher_id": "org.example",
+  "version": "0.1.0",
+  "metadata": {
+    "name": {
+      "zh-Hans": "标题整理示例",
+      "en": "Title Normalizer"
+    },
+    "description": {
+      "en": "A source-only SDK example for Title Normalizer.",
+      "zh-Hans": "标题整理示例的源码 SDK 示例。"
+    },
+    "authors": [
+      "LanDrive SDK example authors"
+    ],
+    "license": "MIT",
+    "icon": {
+      "kind": "svg",
+      "path": "assets/icon.svg"
+    }
+  },
+  "host_api_major": 1,
+  "runtime": {
+    "kind": "wasm-component",
+    "world": "landrive:plugin/processor@1.0.0",
+    "entry": "component.wasm"
+  },
+  "provides": [
+    {
+      "id": "org.example.title.normalize@1",
+      "input_schema": "schemas/input.json",
+      "output_schema": "schemas/output.json",
+      "effect": "pure",
+      "feature_id": "normalize",
+      "error_codes": [
+        "empty",
+        "too_long"
+      ]
+    }
+  ],
+  "requires": [],
+  "optional": [],
+  "scopes": [
+    "space"
+  ],
+  "permissions": [],
+  "resources": {
+    "memory_bytes": 16777216,
+    "fuel": 1000000,
+    "deadline_ms": 1000,
+    "max_input_bytes": 4096,
+    "max_output_bytes": 4096,
+    "max_host_calls": 0,
+    "temporary_bytes": 0
+  },
+  "config_schema": "schemas/config.json",
+  "features": [
+    {
+      "id": "normalize",
+      "commercial": {
+        "kind": "free"
+      },
+      "display": {
+        "zh-Hans": "整理标题",
+        "en": "Normalize titles"
+      }
+    }
+  ],
+  "contributions": [],
+  "data_definitions": []
+}

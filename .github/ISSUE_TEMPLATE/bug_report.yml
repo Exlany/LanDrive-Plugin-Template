@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a reproducible bug in the template or starter examples
+body:
+  - type: markdown
+    attributes:
+      value: Remove any credentials, personal data, and private logs before submitting this form.
+  - type: input
+    id: sdk-revision
+    attributes:
+      label: SDK revision
+      placeholder: Commit hash from sdk-source.json
+    validations:
+      required: true
+  - type: input
+    id: plugin-id
+    attributes:
+      label: Plugin ID
+      placeholder: e.g. org.example.title-normalizer (or "template")
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Provide reproducible steps using synthetic data only.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected vs. Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: system
+    attributes:
+      label: System Information
+      description: Include OS, Node.js/pnpm versions, Rust toolchain, and relevant runtime details.
+    validations:
+      required: true

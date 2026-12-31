@@ -1,0 +1,17 @@
+{
+  "ui_views": [
+    {
+      "id": "inspector",
+      "feature_id": "media-inspector",
+      "world": "landrive:ui/gpui-view@0.1.0",
+      "entry": "ui/inspector.wasm",
+      "title": {
+        "zh": "媒体精密检查器",
+        "en": "Media Inspector"
+      },
+      "allowed_capabilities": [
+        "org.example.media.inspect@1"
+      ]
+    }
+  ]
+}

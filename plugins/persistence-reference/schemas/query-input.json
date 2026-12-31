@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "query_json"
+  ],
+  "properties": {
+    "query_json": {
+      "type": "string",
+      "maxLength": 32768
+    }
+  }
+}

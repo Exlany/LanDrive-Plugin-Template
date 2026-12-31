@@ -1,0 +1,1170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://landrive.dev/contracts/plugins/manifest-v1.schema.json",
+  "title": "LanDrive component development preview manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "plugin_id",
+    "publisher_id",
+    "version",
+    "metadata",
+    "host_api_major",
+    "runtime",
+    "provides",
+    "requires",
+    "optional",
+    "scopes",
+    "permissions",
+    "data_definitions",
+    "resources",
+    "config_schema",
+    "features",
+    "contributions"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": 1
+    },
+    "plugin_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?)+$"
+    },
+    "publisher_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 126,
+      "pattern": "^[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?)*$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 64,
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?$"
+    },
+    "host_api_major": {
+      "const": 1
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "world",
+        "entry"
+      ],
+      "properties": {
+        "kind": {
+          "const": "wasm-component"
+        },
+        "world": {
+          "enum": [
+            "landrive:plugin/processor@1.0.0",
+            "landrive:plugin/managed-processor@1.0.0",
+            "landrive:plugin/managed-persistence@1.0.0",
+            "landrive:plugin/managed-observation@1.0.0"
+          ]
+        },
+        "entry": {
+          "$ref": "#/$defs/path"
+        }
+      }
+    },
+    "provides": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "input_schema",
+          "output_schema",
+          "effect",
+          "feature_id",
+          "error_codes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "input_schema": {
+            "$ref": "#/$defs/path"
+          },
+          "output_schema": {
+            "$ref": "#/$defs/path"
+          },
+          "effect": {
+            "enum": [
+              "pure",
+              "derive",
+              "persistence",
+              "observe"
+            ]
+          },
+          "feature_id": {
+            "$ref": "#/$defs/feature_id"
+          },
+          "error_codes": {
+            "type": "array",
+            "maxItems": 32,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          }
+        }
+      }
+    },
+    "requires": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "optional": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "scopes": {
+      "const": [
+        "space"
+      ]
+    },
+    "permissions": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/shared_ai_permission"
+          },
+          {
+            "$ref": "#/$defs/persistence_permission"
+          }
+        ]
+      }
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "display",
+          "commercial"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/feature_id"
+          },
+          "display": {
+            "$ref": "#/$defs/feature_display"
+          },
+          "commercial": {
+            "$ref": "#/$defs/feature_commercial_policy"
+          }
+        }
+      }
+    },
+    "contributions": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/settings_help"
+          },
+          {
+            "$ref": "#/$defs/settings_form"
+          }
+        ]
+      }
+    },
+    "ui_views": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "feature_id",
+          "world",
+          "entry",
+          "title",
+          "allowed_capabilities"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/feature_id"
+          },
+          "feature_id": {
+            "$ref": "#/$defs/feature_id"
+          },
+          "world": {
+            "const": "landrive:ui/gpui-view@0.1.0"
+          },
+          "entry": {
+            "$ref": "#/$defs/path"
+          },
+          "title": {
+            "$ref": "#/$defs/ui_text"
+          },
+          "allowed_capabilities": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "string",
+              "maxLength": 160
+            }
+          }
+        }
+      }
+    },
+    "config_schema": {
+      "$ref": "#/$defs/path"
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "memory_bytes",
+        "fuel",
+        "deadline_ms",
+        "max_input_bytes",
+        "max_output_bytes",
+        "max_host_calls",
+        "temporary_bytes"
+      ],
+      "properties": {
+        "memory_bytes": {
+          "type": "integer",
+          "minimum": 65536,
+          "maximum": 67108864
+        },
+        "fuel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000000
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "max_input_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "max_output_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "max_host_calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        },
+        "temporary_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16777216
+        }
+      }
+    },
+    "data_definitions": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/data_definition"
+      },
+      "uniqueItems": true
+    },
+    "metadata": {
+      "$ref": "#/$defs/plugin_metadata"
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/processor_profile"
+    }
+  ],
+  "$defs": {
+    "feature_commercial_policy": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "free"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "issuer",
+            "offer_id"
+          ],
+          "properties": {
+            "kind": {
+              "const": "entitlement"
+            },
+            "issuer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._:-]+$",
+              "not": {
+                "pattern": "[^A-Za-z0-9._:-]"
+              }
+            },
+            "offer_id": {
+              "type": "string",
+              "minLength": 36,
+              "maxLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "not": {
+                "const": "00000000-0000-0000-0000-000000000000"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "processor_profile": {
+      "oneOf": [
+        {
+          "title": "Pure",
+          "properties": {
+            "runtime": {
+              "properties": {
+                "world": {
+                  "const": "landrive:plugin/processor@1.0.0"
+                }
+              }
+            },
+            "provides": {
+              "items": {
+                "properties": {
+                  "effect": {
+                    "const": "pure"
+                  }
+                }
+              }
+            },
+            "resources": {
+              "properties": {
+                "max_host_calls": {
+                  "const": 0
+                },
+                "temporary_bytes": {
+                  "const": 0
+                }
+              }
+            },
+            "permissions": {
+              "maxItems": 0
+            }
+          }
+        },
+        {
+          "title": "Managed",
+          "properties": {
+            "runtime": {
+              "properties": {
+                "world": {
+                  "const": "landrive:plugin/managed-processor@1.0.0"
+                }
+              }
+            },
+            "provides": {
+              "items": {
+                "properties": {
+                  "effect": {
+                    "const": "derive"
+                  }
+                }
+              }
+            },
+            "resources": {
+              "properties": {
+                "max_host_calls": {
+                  "minimum": 1
+                },
+                "temporary_bytes": {
+                  "minimum": 1
+                }
+              }
+            },
+            "permissions": {
+              "items": {
+                "$ref": "#/$defs/shared_ai_permission"
+              }
+            }
+          }
+        },
+        {
+          "title": "ManagedPersistence",
+          "properties": {
+            "runtime": {
+              "properties": {
+                "world": {
+                  "const": "landrive:plugin/managed-persistence@1.0.0"
+                }
+              }
+            },
+            "provides": {
+              "items": {
+                "properties": {
+                  "effect": {
+                    "const": "persistence"
+                  }
+                }
+              }
+            },
+            "resources": {
+              "properties": {
+                "max_host_calls": {
+                  "minimum": 1
+                },
+                "temporary_bytes": {
+                  "minimum": 1
+                }
+              }
+            },
+            "permissions": {
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/persistence_permission"
+              }
+            }
+          }
+        },
+        {
+          "title": "ManagedObservation",
+          "properties": {
+            "runtime": {
+              "properties": {
+                "world": {
+                  "const": "landrive:plugin/managed-observation@1.0.0"
+                }
+              }
+            },
+            "provides": {
+              "items": {
+                "properties": {
+                  "effect": {
+                    "const": "observe"
+                  }
+                }
+              }
+            },
+            "resources": {
+              "properties": {
+                "max_host_calls": {
+                  "minimum": 1
+                },
+                "temporary_bytes": {
+                  "const": 0
+                }
+              }
+            },
+            "permissions": {
+              "maxItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "shared_ai_permission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "feature_id",
+        "tasks"
+      ],
+      "properties": {
+        "kind": {
+          "const": "shared-ai"
+        },
+        "feature_id": {
+          "$ref": "#/$defs/feature_id"
+        },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "maxLength": 160
+          }
+        }
+      }
+    },
+    "persistence_permission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "feature_id",
+        "capability",
+        "definition",
+        "schema_major",
+        "schema_revision",
+        "purpose",
+        "operations"
+      ],
+      "properties": {
+        "kind": {
+          "const": "persistence"
+        },
+        "feature_id": {
+          "$ref": "#/$defs/feature_id"
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 127,
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,62}(?:\\.[a-z0-9][a-z0-9_-]{0,62})*$",
+          "not": {
+            "pattern": "[^a-z0-9._-]"
+          }
+        },
+        "schema_major": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "schema_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "purpose": {
+          "enum": [
+            "cache",
+            "record"
+          ]
+        },
+        "operations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "purpose": {
+              "const": "cache"
+            },
+            "operations": {
+              "items": {
+                "enum": [
+                  "get",
+                  "put",
+                  "delete"
+                ]
+              },
+              "maxItems": 3
+            }
+          }
+        },
+        {
+          "properties": {
+            "purpose": {
+              "const": "record"
+            },
+            "operations": {
+              "items": {
+                "enum": [
+                  "read",
+                  "execute",
+                  "status",
+                  "query"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "settings_help": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "feature_id",
+        "title",
+        "body"
+      ],
+      "properties": {
+        "kind": {
+          "const": "settings-help"
+        },
+        "id": {
+          "$ref": "#/$defs/feature_id"
+        },
+        "feature_id": {
+          "$ref": "#/$defs/feature_id"
+        },
+        "title": {
+          "$ref": "#/$defs/ui_text"
+        },
+        "body": {
+          "$ref": "#/$defs/ui_body_text"
+        }
+      }
+    },
+    "settings_form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "feature_id",
+        "title",
+        "fields"
+      ],
+      "properties": {
+        "kind": {
+          "const": "settings-form"
+        },
+        "id": {
+          "$ref": "#/$defs/feature_id"
+        },
+        "feature_id": {
+          "$ref": "#/$defs/feature_id"
+        },
+        "title": {
+          "$ref": "#/$defs/ui_text"
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/ui_field"
+          }
+        }
+      }
+    },
+    "ui_property": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "not": {
+        "enum": [
+          "__proto__",
+          "prototype",
+          "constructor"
+        ]
+      }
+    },
+    "ui_field": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "property",
+            "label"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "toggle",
+                "text",
+                "integer"
+              ]
+            },
+            "property": {
+              "$ref": "#/$defs/ui_property"
+            },
+            "label": {
+              "$ref": "#/$defs/ui_text"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "property",
+            "label",
+            "options"
+          ],
+          "properties": {
+            "kind": {
+              "const": "select"
+            },
+            "property": {
+              "$ref": "#/$defs/ui_property"
+            },
+            "label": {
+              "$ref": "#/$defs/ui_text"
+            },
+            "options": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/ui_option"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ui_option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "label"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "label": {
+          "$ref": "#/$defs/ui_text"
+        }
+      }
+    },
+    "ui_text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "zh",
+        "en"
+      ],
+      "properties": {
+        "zh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "path": {
+      "$ref": "#/$defs/plugin_asset_path"
+    },
+    "feature_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[a-z](?:[a-z0-9_-]{0,61}[a-z0-9])?$"
+    },
+    "data_field_type": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "boolean",
+                "int64",
+                "uint64",
+                "timestamp_micros"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "max_bytes"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "string",
+                "bytes"
+              ]
+            },
+            "max_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4096
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "scale"
+          ],
+          "properties": {
+            "kind": {
+              "const": "decimal"
+            },
+            "scale": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 18
+            }
+          }
+        }
+      ]
+    },
+    "data_field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "field_type",
+        "required",
+        "nullable"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 63,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "not": {
+            "pattern": "[^a-z0-9_]"
+          }
+        },
+        "field_type": {
+          "$ref": "#/$defs/data_field_type"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "nullable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "data_index_field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "direction"
+      ],
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 63,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "not": {
+            "pattern": "[^a-z0-9_]"
+          }
+        },
+        "direction": {
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        }
+      }
+    },
+    "data_index": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "fields",
+        "unique"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 63,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "not": {
+            "pattern": "[^a-z0-9_]"
+          }
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/data_index_field"
+          },
+          "uniqueItems": true
+        },
+        "unique": {
+          "type": "boolean"
+        }
+      }
+    },
+    "data_definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format_version",
+        "definition",
+        "schema_major",
+        "schema_revision",
+        "purpose",
+        "fields",
+        "indexes"
+      ],
+      "properties": {
+        "format_version": {
+          "const": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 127,
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,62}(?:\\.[a-z0-9][a-z0-9_-]{0,62})*$",
+          "not": {
+            "pattern": "[^a-z0-9._-]"
+          }
+        },
+        "schema_major": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "schema_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "purpose": {
+          "enum": [
+            "cache",
+            "record"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/data_field"
+          },
+          "uniqueItems": true
+        },
+        "indexes": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/data_index"
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "purpose": {
+                "const": "cache"
+              }
+            },
+            "required": [
+              "purpose"
+            ]
+          },
+          "then": {
+            "properties": {
+              "fields": {
+                "maxItems": 0
+              },
+              "indexes": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ui_body_text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "zh",
+        "en"
+      ],
+      "properties": {
+        "zh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      }
+    },
+    "localized_name": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 16,
+      "required": [
+        "en"
+      ],
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}(?:-(?:[A-Z]{2}|[A-Z][a-z]{3}|[0-9]{3}))*$",
+        "maxLength": 35,
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+      }
+    },
+    "localized_description": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 16,
+      "required": [
+        "en"
+      ],
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}(?:-(?:[A-Z]{2}|[A-Z][a-z]{3}|[0-9]{3}))*$",
+        "maxLength": 35,
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+      }
+    },
+    "plugin_icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "path"
+      ],
+      "properties": {
+        "kind": {
+          "const": "svg"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240,
+          "pattern": "^(?:[a-z0-9][a-z0-9._-]*/)*[a-z0-9][a-z0-9._-]*\\.svg$"
+        }
+      }
+    },
+    "plugin_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "description",
+        "authors",
+        "license",
+        "icon"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/localized_name"
+        },
+        "description": {
+          "$ref": "#/$defs/localized_description"
+        },
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+          }
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+        },
+        "icon": {
+          "$ref": "#/$defs/plugin_icon"
+        }
+      }
+    },
+    "plugin_asset_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^(?:[a-z0-9][a-z0-9._-]*/)*[a-z0-9][a-z0-9._-]*$"
+    },
+    "feature_display": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 16,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 35,
+        "pattern": "^[A-Za-z0-9-]{2,35}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a Security Vulnerability
+    url: https://github.com/Exlany/LanDrive-Plugin-Template/security/advisories/new
+    about: Privately report security vulnerabilities without disclosing details publicly.
+  - name: LanDrive Community Plugins Directory
+    url: https://github.com/Exlany/LanDrive-Community-Plugins
+    about: Learn how community plugin repositories are validated and indexed.

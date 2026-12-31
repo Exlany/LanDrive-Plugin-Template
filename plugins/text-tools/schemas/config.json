@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "collapse_whitespace": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

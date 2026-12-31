@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rows",
+    "cursor_json",
+    "examined"
+  ],
+  "properties": {
+    "rows": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "revision",
+          "value"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 5464
+          }
+        }
+      }
+    },
+    "cursor_json": {
+      "type": "string",
+      "maxLength": 32768
+    },
+    "examined": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 128
+    }
+  }
+}

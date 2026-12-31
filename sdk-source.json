@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/Exlany/LanDrive.git",
+  "revision": "c1fab0c41a10842c6daab744115b2027bd6cd807",
+  "version": "0.1.0",
+  "contracts": {
+    "contracts/sdk/generated/json.ts": "9288a6ed51f29acaeabd2a84df66e40d7e1841678258b68d1773488cd0f28e92",
+    "contracts/sdk/generated/metadata.ts": "3ff513081439d138831fb80e762e8add48c1b36a36eba1fc5035cdebf0b374f2",
+    "contracts/sdk/generated/repository.ts": "9ebb890422b6f3cc772437464ec5c8bf6ca7a30ea1797dbef397a0db8a7efd61",
+    "contracts/sdk/generated/permissions.ts": "9f9488838d59e0f4a30fe48923ef7305d7b39bce24ec7dfe9308b77387f05aa4",
+    "contracts/sdk/generated/icon.ts": "f4e59db4a4ca391634f1a5fa2fc2401acbded2fe65e17868b5a12595329f4bfd",
+    "contracts/sdk/manifest-v1.schema.json": "bd9696c04700be7add33f934bb7b35279f793cd3414efc2740bd3b9b16711b7f",
+    "contracts/sdk/descriptor-v1.schema.json": "343f61b02026af0203e94d5613839d2489d3f749141f0b2bb795cf8410f48cf0",
+    "contracts/sdk/repository-v1.schema.json": "63a02bc34fe27619788f29f0eeaa2b6bf0e080002f5f1017b379812ed82fa59d",
+    "contracts/sdk/requested-permissions-v1.schema.json": "27cbb41169c47ba5b17670cfcb8ef9ee2f2751a7ba12fd2bae111647da650277",
+    "contracts/sdk/svg-icon-profile-v1.json": "ba582ca8ac66d888eea6b1cb8814cc03e233f8757057dcb6c1d44feb611465a9"
+  }
+}

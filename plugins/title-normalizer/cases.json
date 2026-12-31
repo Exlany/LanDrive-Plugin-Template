@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "cases": [
+    {"name":"normalize","capability":"org.example.title.normalize@1","request":{"title":"  Example title  "},"config":{},"expected":{"kind":"candidate","output":{"title":"Example title"}}},
+    {"name":"empty","capability":"org.example.title.normalize@1","request":{"title":" "},"config":{},"expected":{"kind":"domain","code":"empty"}}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "manifest_version": 1,
+  "plugin_id": "org.example.text-size",
+  "publisher_id": "org.example",
+  "version": "1.0.0",
+  "metadata": {
+    "name": { "en": "Text size", "zh-Hans": "文本大小" },
+    "description": { "en": "Count UTF-8 bytes without network access." },
+    "authors": ["Example"],
+    "license": "MIT",
+    "icon": { "kind": "svg", "path": "assets/icon.svg" }
+  },
+  "host_api_major": 1,
+  "runtime": {
+    "kind": "managed-native-process",
+    "protocol": "stdio-framed-jsonrpc-v1",
+    "targets": [
+      {
+        "os": "linux", "arch": "x86_64",
+        "entry": "bin/linux-x86_64/text-size",
+        "sha256": "81f968dbafeb64688cea56c8d8e8ea64f18b270c10f90da1eebbf399559ccf3a",
+        "byte_length": 34
+      },
+      {
+        "os": "windows", "arch": "x86_64",
+        "entry": "bin/windows-x86_64/text-size.exe",
+        "sha256": "b76c52c0d52ed7e02afdc0707fdc21247bfa3a674e538eab6936927a0dc65989",
+        "byte_length": 40
+      }
+    ]
+  },
+  "provides": [{
+    "id": "example.text-size@1",
+    "feature_id": "size",
+    "input_schema": "schemas/input.json",
+    "output_schema": "schemas/output.json",
+    "effect": "observe",
+    "error_codes": ["invalid_input"]
+  }],
+  "egress_allowlist": [],
+  "resources": {
+    "memory_bytes": 33554432,
+    "deadline_ms": 2000,
+    "max_input_bytes": 8192,
+    "max_output_bytes": 256,
+    "max_concurrency": 1,
+    "min_interval_ms": 0
+  },
+  "config_schema": "schemas/config.json",
+  "features": [{ "id": "size", "display": { "en": "Text size" }, "commercial": { "kind": "free" } }],
+  "contributions": []
+}

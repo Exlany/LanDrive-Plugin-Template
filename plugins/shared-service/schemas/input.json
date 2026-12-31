@@ -1,0 +1,1 @@
+{"type":"object","properties":{"value":{"type":"string","maxLength":256},"connection":{"type":"string","minLength":1,"maxLength":128},"model":{"type":"string","minLength":1,"maxLength":128}},"required":["value"],"additionalProperties":false}

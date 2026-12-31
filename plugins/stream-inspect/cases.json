@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "small_chunks",
+      "capability": "org.example.stream-inspect.observe@1",
+      "request": {
+        "chunk_bytes": 3
+      },
+      "config": {},
+      "input": "abc\n",
+      "expected": {
+        "kind": "observation",
+        "output": {
+          "byte_length": 4,
+          "blake3_256": "aa95faeede7041e63c6056bdcf10e6fbf709a355e539259da51a067e5dd27802"
+        }
+      }
+    },
+    {
+      "name": "invalid_chunk",
+      "capability": "org.example.stream-inspect.observe@1",
+      "request": {
+        "chunk_bytes": 0
+      },
+      "config": {},
+      "input": "abc\n",
+      "expected": {
+        "kind": "domain",
+        "code": "invalid_chunk"
+      }
+    }
+  ]
+}

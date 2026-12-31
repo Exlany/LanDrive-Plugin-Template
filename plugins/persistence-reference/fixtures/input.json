@@ -1,0 +1,14 @@
+{
+  "command": {
+    "operation_id": "01010101010101010101010101010101",
+    "operations": [
+      {
+        "kind": "create_absent",
+        "key": "note",
+        "value": "eyJ0ZXh0Ijoic3ludGhldGljIn0="
+      }
+    ]
+  },
+  "cache_input": "c3ludGhldGlj",
+  "observe_only": false
+}
